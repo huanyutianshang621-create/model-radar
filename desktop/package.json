@@ -1,0 +1,49 @@
+{
+  "name": "model-radar",
+  "version": "1.0.0",
+  "productName": "模型雷达",
+  "description": "AI 模型雷达：新模型时间线与并排对比",
+  "main": "main.js",
+  "author": "刀河",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win portable"
+  },
+  "build": {
+    "appId": "com.local.modelradar",
+    "productName": "模型雷达",
+    "directories": {
+      "output": "../../../artifacts",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "fetcher.js",
+      "resources/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "resources/icon.ico"
+    },
+    "portable": {
+      "artifactName": "ModelRadar-${version}-portable.exe"
+    },
+    "compression": "maximum",
+    "electronDist": "node_modules/electron/dist",
+    "electronVersion": "45.6.0"
+  },
+  "devDependencies": {
+    "electron": "^45.6.0",
+    "electron-builder": "^26.18.0"
+  }
+}

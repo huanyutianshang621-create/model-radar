@@ -1,0 +1,9 @@
+node_modules/
+dist/
+build/
+*.exe
+*.log
+__pycache__/
+data/snapshot-*.json
+data/server.log
+data/radar.html
